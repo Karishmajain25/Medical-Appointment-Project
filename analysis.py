@@ -1,0 +1,13 @@
+import pandas as pd
+df = pd.read_csv("Medical_appointment_data.csv")
+print(df.head())
+print(df.shape)
+print(df.columns)
+df.info()
+print(df.isnull().sum())
+print((df.isnull().sum() / len(df) * 100).round(2))
+print(df.duplicated().sum())
+print(df[df.duplicated()].head(1).T)
+print(df.describe().T)
+print(df["no_show"].value_counts())
+print(df["no_show"].value_counts(normalize=True) * 100)
